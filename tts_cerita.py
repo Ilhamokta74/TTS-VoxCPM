@@ -30,6 +30,14 @@ DESKRIPSI_SUARA = (
 )
 
 
+# Dikunci: selalu ditambahkan ke deskripsi suara supaya logat Indonesia
+# (bukan Melayu/Malaysia). Ubah di sini kalau perlu.
+KUNCI_BAHASA = (
+    "berbicara dalam bahasa Indonesia dengan logat Indonesia, "
+    "bukan logat Melayu atau Malaysia"
+)
+
+
 def pecah_teks(teks: str, maks_karakter: int = 250) -> list[str]:
     """Pecah teks per paragraf lalu per kalimat, digabung hingga maks_karakter."""
     hasil = []
@@ -79,7 +87,7 @@ def main():
         if i == 1:
             # Potongan pertama: Voice Design, hasilnya jadi referensi suara.
             wav = model.generate(
-                text=f"({args.suara}){kalimat}",
+                text=f"({args.suara}, {KUNCI_BAHASA}){kalimat}",
                 cfg_value=2.0,
                 inference_timesteps=10,
             )
